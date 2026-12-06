@@ -10,7 +10,7 @@
     "lint": "oxlint",
     "format": "prettier --write src tests",
     "preview": "vite preview",
-    "bench": "vitest run tests/benchmark.test.ts"
+    "bench": "vitest run tests/optimise.test.ts --silent=false"
   },
   "dependencies": {
     "@fontsource-variable/inter": "^5.3.1",
