@@ -85,8 +85,9 @@ export interface Room {
 }
 
 export const SEAT_EYE_HEIGHT_M = 1.2
-export const HEAD_RADIUS_M = 0.1
-export const HEAD_ABOVE_EYE_M = 0.08
+// Head breadth ~16 cm, crown ~13 cm above the eyes (adult anthropometry); SPEC §4 suggested r 0.1 @ +0.08, which hid too much.
+export const HEAD_RADIUS_M = 0.08
+export const HEAD_ABOVE_EYE_M = 0.05
 
 export interface RoomOptions {
   rows: number
@@ -162,7 +163,7 @@ function baseRoom(o: RoomOptions): Room {
     rt60S: 0.8,
     timeOfDay: 10,
     headingDeg: 180,
-    daylightLux: 900,
+    daylightLux: 150,
   }
 }
 
@@ -175,6 +176,16 @@ export const rakedHall = (rows: number, cols: number, risePerRowM = 0.25, o: Par
 /** A pillar (or other box) centred at (x, z) on the floor. */
 export function pillar(id: string, x: number, z: number, room: Room, sizeM = 0.5): Occluder {
   return { id, kind: 'pillar', min: v3(x - sizeM / 2, 0, z - sizeM / 2), max: v3(x + sizeM / 2, room.heightM, z + sizeM / 2) }
+}
+
+/** Add a pillar and remove the seats it stands on. */
+export function addPillar(room: Room, id: string, x: number, z: number, sizeM = 0.5): void {
+  const p = pillar(id, x, z, room, sizeM)
+  room.occluders.push(p)
+  const clear = 0.3
+  room.seats = room.seats.filter(
+    (s) => !(s.eye.x > p.min.x - clear && s.eye.x < p.max.x + clear && s.eye.z > p.min.z - clear && s.eye.z < p.max.z + clear),
+  )
 }
 
 export function standingPerson(id: string, x: number, z: number): Occluder {

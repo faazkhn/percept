@@ -152,6 +152,8 @@ export interface PreparedRoom {
   ambientLux: number
   speech: SpeechAtSeat[]
   cache: SightCache
+  /** Memoised element columns (see elementColumn). */
+  columns: Map<string, Float64Array>
   /** Seats sorted by distance to the screen, used to cull head occluders. */
   headsByZ: { z: number; idx: number; centre: Vec3; r: number }[]
 }
@@ -164,6 +166,7 @@ export function prepareRoom(room: Room, cache?: SightCache): PreparedRoom {
     ambientLux: ambientLuxOnScreen(room),
     speech: room.seats.map((s) => speechAt(room, s.eye)),
     cache: cache && cache.geometryKey === key ? cache : new SightCache(key),
+    columns: new Map(),
     headsByZ: room.seats
       .map((s, idx) => ({ z: s.eye.z, idx, centre: headCentre(s), r: s.headRadiusM }))
       .sort((a, b) => a.z - b.z),
@@ -283,40 +286,68 @@ export function inspectSeat(pr: PreparedRoom, layout: Layout, seatIdx: number) {
   )
 }
 
-/** Availability matrix + IDC for every seat. SPEC §6.6. */
-export function evaluateLayout(pr: PreparedRoom, layout: Layout): Evaluation {
+/** Availability of one visual element at every seat, memoised per prepared room. */
+export function elementColumn(pr: PreparedRoom, e: SlideElement, theme: Theme): Float64Array {
+  const b = e.box
+  const key = `${e.kind}|${b.x.toFixed(4)},${b.y.toFixed(4)},${b.w.toFixed(4)},${b.h.toFixed(4)}|${e.fontFrac.toFixed(5)}|${theme}`
+  let col = pr.columns.get(key)
+  if (!col) {
+    col = new Float64Array(pr.room.seats.length)
+    for (let si = 0; si < col.length; si++) col[si] = visualAvailability(pr, si, e, theme).a
+    pr.columns.set(key, col)
+  }
+  return col
+}
+
+/** Per seat × content element availability (best frame), plus caption-recovered speech. */
+export function availabilityMatrix(pr: PreparedRoom, layout: Layout) {
   const content = new Map<string, SlideElement>()
   for (const f of layout.frames) for (const e of f) if (isContent(e) && !content.has(e.id)) content.set(e.id, e)
   const elementIds = [...content.keys()]
-  const weights = elementIds.map((id) => content.get(id)!.importance)
-  const wSum = weights.reduce((a, b) => a + b, 0) || 1
+  const n = pr.room.seats.length
+  const best = elementIds.map(() => new Float64Array(n))
+  const index = new Map(elementIds.map((id, i) => [id, i]))
+  const caption = new Float64Array(n)
+  for (const frame of layout.frames) {
+    for (const e of frame) {
+      if (e.kind === 'speech') continue
+      const col = elementColumn(pr, e, layout.theme)
+      const target = e.kind === 'caption' ? caption : best[index.get(e.id)!]
+      for (let si = 0; si < n; si++) if (col[si] > target[si]) target[si] = col[si]
+    }
+  }
+  elementIds.forEach((id, i) => {
+    if (content.get(id)!.kind !== 'speech') return
+    for (let si = 0; si < n; si++) best[i][si] = Math.max(pr.speech[si].availability, caption[si])
+  })
+  return { elementIds, elements: elementIds.map((id) => content.get(id)!), best, caption }
+}
 
+/** Availability matrix + IDC for every seat. SPEC §6.6. */
+export function evaluateLayout(pr: PreparedRoom, layout: Layout): Evaluation {
+  const m = availabilityMatrix(pr, layout)
+  const weights = m.elements.map((e) => e.importance)
+  const wSum = weights.reduce((a, b) => a + b, 0) || 1
   const seats: SeatResult[] = pr.room.seats.map((seat, si) => {
-    const best: Record<string, number> = {}
-    let captionBest = 0
-    for (const frame of layout.frames) {
-      for (const e of frame) {
-        if (e.kind === 'speech') continue
-        const a = visualAvailability(pr, si, e, layout.theme).a
-        if (e.kind === 'caption') captionBest = Math.max(captionBest, a)
-        else best[e.id] = Math.max(best[e.id] ?? 0, a)
-      }
-    }
-    const sp = pr.speech[si]
-    let viaCaptions = false
-    for (const id of elementIds) {
-      if (content.get(id)!.kind !== 'speech') continue
-      best[id] = Math.max(sp.availability, captionBest)
-      viaCaptions = captionBest > sp.availability
-    }
+    const elements: Record<string, number> = {}
     let num = 0
-    elementIds.forEach((id, i) => (num += weights[i] * best[id]))
-    return { seatId: seat.id, idc: (100 * num) / wSum, elements: best, sti: sp.sti, speechViaCaptions: viaCaptions }
+    m.elementIds.forEach((id, i) => {
+      elements[id] = m.best[i][si]
+      num += weights[i] * m.best[i][si]
+    })
+    const sp = pr.speech[si]
+    return {
+      seatId: seat.id,
+      idc: (100 * num) / wSum,
+      elements,
+      sti: sp.sti,
+      speechViaCaptions: m.caption[si] > sp.availability,
+    }
   })
   const idcs = seats.map((s) => s.idc)
   return {
     seats,
-    elementIds,
+    elementIds: m.elementIds,
     weights,
     worst: Math.min(...idcs),
     mean: idcs.reduce((a, b) => a + b, 0) / idcs.length,
