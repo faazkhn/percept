@@ -1,0 +1,15 @@
+:root {
+  --bg: #0b0d10;
+  --fg: #e8eaed;
+  --muted: #8a9099;
+  --accent: #5eead4;
+  font-family: 'Inter Variable', system-ui, sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; margin: 0; }
+body { background: var(--bg); color: var(--fg); -webkit-font-smoothing: antialiased; }
+.placeholder { height: 100%; display: grid; place-content: center; text-align: center; gap: 8px; }
+.placeholder h1 { margin: 0; font-size: 56px; letter-spacing: -0.03em; }
+.placeholder p { margin: 0; color: var(--muted); font-size: 20px; }
+.placeholder small { color: var(--accent); }
