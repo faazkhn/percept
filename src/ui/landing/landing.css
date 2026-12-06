@@ -2,7 +2,7 @@
 .land-nav { display: flex; justify-content: space-between; align-items: center; }
 .brand { font-weight: 700; font-size: 17px; letter-spacing: -0.02em; }
 .land-nav a { color: var(--fg-2); text-decoration: none; font-size: 13px; }
-.land-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 48px; align-items: center; padding: 64px 0 56px; }
+.land-hero { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.2fr); gap: 44px; align-items: center; padding: 64px 0 56px; }
 .land-copy h1 { font-size: clamp(40px, 5vw, 64px); line-height: 1.02; letter-spacing: -0.04em; font-weight: 750; }
 .lede { color: var(--fg-2); font-size: 18px; line-height: 1.55; max-width: 52ch; margin: 22px 0 30px; }
 .entry { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
@@ -17,7 +17,7 @@
 .hero-tag { display: inline-block; font-size: 12px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line-2); color: var(--fg-2); margin-bottom: 10px; }
 .hero-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .hero-pov { margin: 0; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px; }
-.hero-pov .pov-stage { min-height: 0; padding: 12px; aspect-ratio: 16 / 11; }
+.hero-pov .pov-stage { min-height: 0; padding: 6px; aspect-ratio: 16 / 10.5; }
 .hero-pov figcaption { display: flex; justify-content: space-between; align-items: baseline; margin-top: 8px; font-size: 13px; color: var(--fg-2); }
 .hero-pov figcaption b { font-size: 26px; color: var(--fg); font-variant-numeric: tabular-nums; transition: color 0.4s; }
 .skeleton { background: #15191f; border-radius: 8px; }

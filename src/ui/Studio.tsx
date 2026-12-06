@@ -56,7 +56,6 @@ export function Studio() {
   const slide = useStore((s) => s.slide)
   const scenarioId = useStore((s) => s.scenarioId)
   const scenario = useStore((s) => s.scenarios.find((x) => x.id === s.scenarioId))
-  const room = useStore((s) => s.room)
   const view = useStore((s) => s.view)
   const setView = useStore((s) => s.setView)
   const comparison = useStore((s) => s.comparison)
@@ -101,7 +100,6 @@ export function Studio() {
       </section>
       <aside className="panel">
         <header className="panel-h">
-          <p className="eyebrow">{room.name}</p>
           <h1>{scenario?.name ?? 'Your presentation'}</h1>
           {scenario && <p className="blurb">{scenario.blurb}</p>}
           <Stats />

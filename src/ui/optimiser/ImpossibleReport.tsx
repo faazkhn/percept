@@ -13,9 +13,17 @@ export function ImpossibleReport({ report, onClose }: { report: Report; onClose:
     return () => d?.close()
   }, [])
   return (
-    <dialog ref={ref} className="report" onClose={onClose} aria-labelledby="rep-h">
+    <dialog
+      ref={ref}
+      className="report"
+      // Close only on user intent; the effect cleanup closes silently (StrictMode remounts).
+      onCancel={(e) => {
+        e.preventDefault()
+        onClose()
+      }}
+      aria-labelledby="rep-h"
+    >
       <header>
-        <p className="eyebrow">Coverage report</p>
         <h2 id="rep-h">What the slides alone can't fix</h2>
         <p className="lede">
           After compiling, <b>{report.seatsBelow}</b> seat{report.seatsBelow === 1 ? '' : 's'} still receive less than {report.target}% of the estimated information. Percept won't fake it: here is

@@ -21,10 +21,9 @@ export function Companion({ id, data }: { id: string; data?: string }) {
   }, [id, data])
   return (
     <main className="companion-page">
-      <p className="eyebrow">Percept companion deck</p>
       <h1>{deck?.name ?? (error ? 'Deck not found' : 'Loading…')}</h1>
       {error && <p>{error}</p>}
-      {deck && <p className="fine">The slides as compiled for the room. Read along on your own device.</p>}
+      {deck && <p className="fine">Percept companion deck: the slides as compiled for the room. Read along on your own device.</p>}
       {deck?.slides.flatMap((s) =>
         s.layout.frames.map((f, i) => <SlideView key={`${s.slideId}-${i}`} frame={f} theme={s.layout.theme} slideId={s.slideId} label={`${s.title}, frame ${i + 1}`} />),
       )}

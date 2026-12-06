@@ -241,8 +241,8 @@ function Environment({ room }: { room: Room }) {
           .filter((n) => n.on)
           .map((n) => (
             <mesh key={n.id} position={[n.position.x, n.position.y, n.position.z]}>
-              <sphereGeometry args={[0.12 + Math.max(0, n.levelDbAt1m - 50) / 60, 20, 16]} />
-              <meshBasicMaterial color="#ff8a5b" transparent opacity={0.35} />
+              <sphereGeometry args={[0.1 + Math.max(0, n.levelDbAt1m - 50) / 120, 20, 16]} />
+              <meshBasicMaterial color="#ff8a5b" transparent opacity={0.55} />
             </mesh>
           ))}
       </group>

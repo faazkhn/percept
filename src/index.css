@@ -46,4 +46,10 @@ h1, h2, h3 { margin: 0; letter-spacing: -0.015em; }
 .fine { color: var(--muted); font-size: 12px; margin: 8px 0 0; }
 .companion-page { max-width: 760px; margin: 0 auto; padding: 28px 16px 60px; display: grid; gap: 16px; }
 .companion-page a { color: var(--accent); }
-.eyebrow { margin: 0 0 4px; color: var(--muted); font-size: 12px; }
+.page-loading { height: 100vh; display: grid; place-items: center; color: var(--muted); }
+::selection { background: rgba(94, 234, 212, 0.3); color: #fff; }
+html { caret-color: var(--accent); scrollbar-color: #2e3540 transparent; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: #2a3039; border-radius: 10px; border: 2px solid var(--bg); }
+::-webkit-scrollbar-track { background: transparent; }
+a { text-underline-offset: 3px; }
