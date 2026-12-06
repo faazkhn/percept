@@ -1,0 +1,16 @@
+import { chromium } from 'playwright'
+const [url, out] = process.argv.slice(2)
+const browser = await chromium.launch({ args: ['--use-gl=angle', '--ignore-gpu-blocklist'] })
+const page = await browser.newPage({ viewport: { width: 1600, height: 1000 } })
+const errors = []
+page.on('pageerror', (e) => errors.push(e.message))
+await page.goto(url)
+await page.waitForTimeout(2500)
+await page.getByRole('button', { name: 'Present' }).click()
+await page.waitForTimeout(900)
+await page.screenshot({ path: out })
+await page.keyboard.press('ArrowRight')
+await page.waitForTimeout(500)
+await page.screenshot({ path: out.replace('.png', '-2.png') })
+console.log(errors.join('\n') || 'no errors')
+await browser.close()

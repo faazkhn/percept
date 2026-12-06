@@ -23,10 +23,43 @@ function ScreenMesh({ room, frame, theme, slideId }: { room: Room; frame: SlideE
     return t
   }, [canvas])
   const [assetTick, setAssetTick] = useState(0)
+  const prev = useRef<{ frame: SlideElement[]; theme: Theme } | null>(null)
   useEffect(() => {
-    drawSlide(canvas, frame, theme, slideId, () => setAssetTick((n) => n + 1))
+    // Animate the re-layout: element boxes and sizes glide from the previous frame.
+    const from = prev.current
+    prev.current = { frame, theme }
+    const draw = (f: SlideElement[], th: Theme) => {
+      drawSlide(canvas, f, th, slideId, () => setAssetTick((n) => n + 1))
+      texture.needsUpdate = true
+    }
+    if (!from || from.frame === frame) return draw(frame, theme)
+    const old = new Map(from.frame.map((e) => [e.id, e]))
+    const t0 = performance.now()
+    let raf = 0
+    const step = () => {
+      const t = Math.min(1, (performance.now() - t0) / 700)
+      const k = 1 - Math.pow(1 - t, 3)
+      const lerp = (a: number, b: number) => a + (b - a) * k
+      const mid = frame.map((e) => {
+        const o = old.get(e.id)
+        if (!o) return e
+        return {
+          ...e,
+          fontFrac: lerp(o.fontFrac, e.fontFrac),
+          box: { x: lerp(o.box.x, e.box.x), y: lerp(o.box.y, e.box.y), w: lerp(o.box.w, e.box.w), h: lerp(o.box.h, e.box.h) },
+        }
+      })
+      draw(mid, t < 0.5 ? from.theme : theme)
+      if (t < 1) raf = requestAnimationFrame(step)
+    }
+    step()
+    return () => cancelAnimationFrame(raf)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [canvas, texture, frame, theme, slideId])
+  useEffect(() => {
+    if (prev.current) drawSlide(canvas, prev.current.frame, prev.current.theme, slideId, () => undefined)
     texture.needsUpdate = true
-  }, [canvas, texture, frame, theme, slideId, assetTick])
+  }, [assetTick, canvas, texture, slideId])
   const s = room.screen
   return (
     <group position={[s.center.x, s.center.y, s.center.z + 0.02]}>

@@ -1,5 +1,8 @@
 import { useEffect, useState } from 'react'
 import { useStore } from '@/state/store'
+import { Compare } from './optimiser/Compare'
+import { Presenter } from './slide/Presenter'
+import { deckUrl } from './router'
 import { SeatMap, SeatTable } from './map/SeatMap'
 import { Inspector } from './map/Inspector'
 import { SeatPov } from './pov/SeatPov'
@@ -49,6 +52,9 @@ export function Studio() {
   const [after, setAfter] = useState(false)
   const [frame, setFrame] = useState(0)
   const [table, setTable] = useState(false)
+  const [presenting, setPresenting] = useState(false)
+  const slide = useStore((s) => s.slide)
+  const scenarioId = useStore((s) => s.scenarioId)
   const scenario = useStore((s) => s.scenarios.find((x) => x.id === s.scenarioId))
   const room = useStore((s) => s.room)
   const view = useStore((s) => s.view)
@@ -63,6 +69,7 @@ export function Studio() {
       if (e.target instanceof HTMLInputElement || e.target instanceof HTMLSelectElement || e.metaKey || e.ctrlKey) return
       if (e.key === 'r') reset()
       if (e.key === 'c') (setView('percept'), setAfter(true))
+      if (e.key === 'p' && useStore.getState().comparison) setPresenting(true)
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
@@ -98,7 +105,22 @@ export function Studio() {
           <h1>{scenario?.name ?? 'Your presentation'}</h1>
           {scenario && <p className="blurb">{scenario.blurb}</p>}
           <Stats />
+          <div className="cta-row">
+            {view === 'percept' ? (
+              <button className="primary big" onClick={() => (setView('original'), setAfter(false))}>
+                Show the original
+              </button>
+            ) : (
+              <button className="primary big" disabled={!comparison} onClick={() => (setView('percept'), setAfter(true))} title="Compile for this room (C)">
+                Compile for this room
+              </button>
+            )}
+            <button className="big" disabled={!comparison} onClick={() => setPresenting(true)} title="Present (P)">
+              Present
+            </button>
+          </div>
         </header>
+        <Compare />
         <section className="card" aria-labelledby="pov-h">
           <header className="card-h">
             <h2 id="pov-h">Through this seat's eyes</h2>
@@ -138,6 +160,14 @@ export function Studio() {
         </section>
         <Inspector />
       </aside>
+      {presenting && comparison && (
+        <Presenter
+          layout={comparison.plans.percept.layout}
+          slideId={slide.id}
+          companionUrl={deckUrl(scenarioId)}
+          onExit={() => setPresenting(false)}
+        />
+      )}
     </div>
   )
 }

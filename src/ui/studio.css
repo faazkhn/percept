@@ -52,3 +52,6 @@
   .twin { height: 60vh; flex: none; }
   .stats { grid-template-columns: repeat(2, 1fr); }
 }
+.cta-row { display: flex; gap: 8px; margin-top: 14px; }
+button.big { padding: 10px 18px; font-size: 14px; border-radius: 9px; }
+button.primary.big { flex: 1; }

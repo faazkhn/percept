@@ -1,0 +1,6 @@
+.presenter { position: fixed; inset: 0; z-index: 50; background: #000; display: grid; grid-template-rows: 1fr auto; cursor: pointer; }
+.pres-slide { position: relative; display: grid; place-items: center; padding: 1vh 1vw; min-height: 0; }
+.pres-slide .slide { width: min(100%, calc((100vh - 64px) * 16 / 9)); border-radius: 0; }
+.companion { position: absolute; top: 2.2vh; right: 2.2vw; background: rgba(0, 0, 0, 0.72); color: #fff; padding: 8px 12px; border-radius: 8px; font-size: 13px; text-decoration: none; border: 1px solid rgba(255, 255, 255, 0.2); }
+.pres-bar { display: flex; gap: 16px; align-items: center; padding: 10px 18px; color: #9aa1ab; font-size: 12.5px; background: #07080a; cursor: default; flex-wrap: wrap; }
+.pres-bar .seg button { color: #cfd3d9; }

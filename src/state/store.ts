@@ -123,7 +123,9 @@ export const useStore = create<State>((set, get) => {
     editRoom(fn) {
       const r = structuredClone(get().room)
       fn(r)
-      set({ room: r })
+      // Seat indices change if seats were removed; drop the selection rather than point at the wrong seat.
+      const seatsChanged = r.seats.length !== get().room.seats.length
+      set(seatsChanged ? { room: r, selectedSeat: null, seatInfo: null } : { room: r })
       void refresh()
     },
     reset() {

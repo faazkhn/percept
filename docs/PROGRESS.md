@@ -29,3 +29,19 @@
 | Noisy AC | 49 / 43 / 83 / **86** | 78 / 75 / 98 / **98** | 0 / **0** | 0 / **0** | 0 |
 | Flat room, full house | 49 / 41 / 88 / **81** | 78 / 71 / 99 / **95** | 4 / **0** | 4 / **0** | 6 |
 | Impossible corner | 3 / 2 / 4 / **4** | 68 / 66 / 89 / **82** | 3 / **0** | 2 / **0** | 33 |
+
+## Phase 3 — Core UI (7 Dec, 00:05 IST)
+- 3D twin (R3F): room shell, the live slide on the screen (canvas texture), seated audience coloured by IDC, draggable pillars/people (TransformControls, floor-constrained), windows + sun arrow, pulsing noise sources, lecturer; camera presets (overview / lecturer / selected seat).
+- Break-the-room toolbar: scenario, add pillar, add standing person, time of day, AC level, reverb (RT60), lights, mic, blinds, reset (R).
+- Seat map: viridis ramp, hatching for < 50 and 50–85 bands, numbers in every cell, keyboard-selectable; sortable table view.
+- Seat POV: blur ∝ legibility deficit, wash-out from contrast/angle, projected pillar and head silhouettes, glare hotspot gradient, perspective tilt by seat angle, STI bar with ±0.05 band; before/after toggle.
+- Seat inspector: per-element before/after table with the main loss.
+- Measured re-measure latency (Playwright, `tools/perf.mjs`): 14–33 ms for time slider, AC slider, add pillar, scenario load, on the deployed site.
+
+## Phase 4 — Optimiser UI + presenting (7 Dec, 00:20 IST)
+- Four-column comparison (original / share slides + captions / maximise average / Percept) with mini heatmaps, worst, mean, seats made worse and critical losses (red when > 0). Clicking a column shows that plan in the room.
+- "Compile for this room" (C): the slide on the 3D screen glides to the compiled layout; the heatmap recolours.
+- Repair list with one-line reasons generated from the engine (which seats gained and what limited them before).
+- Coverage report modal: seats below target, what each still loses and why, and physical fixes each re-simulated, with "Try it" to apply one in the simulation.
+- Presenter mode (P): full screen, frames with ← →, captions placed where the optimiser put them; transcript captions from the narration by default, live Web Speech API captions in Chrome (with a server-processing note), off. Companion link on frame 1 → `#/deck/<scenario>` (compiled deck for phones).
+- Labels can no longer be moved away from their diagram (they grow in place); benchmark re-run, all Phase 2 targets still hold.

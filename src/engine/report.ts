@@ -19,7 +19,45 @@ export interface SeatDiagnosis {
   lost: LostElement[]
 }
 
+/** A physical change to the room. Serializable so the UI can apply it in the simulation. */
+export type RoomChange =
+  | { kind: 'mic' }
+  | { kind: 'noiseOff'; id: string }
+  | { kind: 'blinds' }
+  | { kind: 'frontLights' }
+  | { kind: 'screenX'; dx: number }
+  | { kind: 'screenScale'; k: number }
+  | { kind: 'emptySeats'; seatIds: string[] }
+
+export function applyChange(r: Room, c: RoomChange): void {
+  switch (c.kind) {
+    case 'mic':
+      r.talker.micOn = true
+      break
+    case 'noiseOff':
+      r.noise.forEach((n) => n.id === c.id && (n.on = false))
+      break
+    case 'blinds':
+      r.windows.forEach((w) => w.hasBlinds && (w.blindsDown = true))
+      break
+    case 'frontLights':
+      r.lights.forEach((l) => l.zM < 3 && (l.on = false))
+      break
+    case 'screenX':
+      r.screen.center.x += c.dx
+      break
+    case 'screenScale':
+      r.screen.widthM *= c.k
+      r.screen.heightM *= c.k
+      break
+    case 'emptySeats':
+      r.seats = r.seats.filter((s) => !c.seatIds.includes(s.id))
+      break
+  }
+}
+
 export interface Suggestion {
+  change: RoomChange
   text: string
   /** Worst-seat IDC if this change were made, checked with the engine. */
   worstAfter: number | null
@@ -100,34 +138,26 @@ export function diagnose(pr: PreparedRoom, plan: PlanLike, target: number): Impo
 
   // Candidate physical changes, each checked with the engine on the compiled layout.
   const suggestions: Suggestion[] = []
-  const tryChange = (text: string, change: (r: Room) => void) => {
+  const tryChange = (text: string, change: RoomChange) => {
     const r: Room = structuredClone(room)
-    change(r)
+    applyChange(r, change)
     const after = worstWith(r, plan.layout)
-    if (after > plan.worst + 0.5) suggestions.push({ text, worstAfter: after, needsHumanAction: true })
+    if (after > plan.worst + 0.5) suggestions.push({ change, text, worstAfter: after, needsHumanAction: true })
+    return after > plan.worst + 0.5
   }
   const belowIdx = below.map(([, si]) => si)
   const pillarSeats = belowIdx.filter((si) => occluderBlockedFraction(room, si) > 0.3)
   if (pillarSeats.length) {
-    for (const dx of [0.5, -0.5, 1, -1, 1.5, -1.5]) {
-      const before = suggestions.length
-      tryChange(`Move the screen ${Math.abs(dx)} m ${dx > 0 ? 'right' : 'left'} (pillar sightlines)`, (r) => {
-        r.screen.center.x += dx
-      })
-      if (suggestions.length > before) break
-    }
-    tryChange(`Leave ${pillarSeats.length} seat${pillarSeats.length > 1 ? 's' : ''} behind the pillar empty (${pillarSeats.map((si) => room.seats[si].id).slice(0, 4).join(', ')})`, (r) => {
-      r.seats = r.seats.filter((_, i) => !pillarSeats.includes(i))
-    })
+    for (const dx of [0.5, -0.5, 1, -1, 1.5, -1.5])
+      if (tryChange(`Move the screen ${Math.abs(dx)} m ${dx > 0 ? 'right' : 'left'} (pillar sightlines)`, { kind: 'screenX', dx })) break
+    const ids = pillarSeats.map((si) => room.seats[si].id)
+    tryChange(`Leave ${ids.length} seat${ids.length > 1 ? 's' : ''} behind the pillar empty (${ids.slice(0, 4).join(', ')}${ids.length > 4 ? '…' : ''})`, { kind: 'emptySeats', seatIds: ids })
   }
-  if (room.talker.hasMic && !room.talker.micOn) tryChange(`Turn the mic on (+${room.talker.micGainDb} dB)`, (r) => (r.talker.micOn = true))
-  for (const n of room.noise) if (n.on) tryChange(`Turn off or move the ${n.label} (${n.levelDbAt1m} dB at 1 m)`, (r) => (r.noise.find((x) => x.id === n.id)!.on = false))
-  for (const w of room.windows) if (w.hasBlinds && !w.blindsDown) tryChange('Close the window blinds', (r) => (r.windows.find((x) => x.id === w.id)!.blindsDown = true))
-  if (room.lights.some((l) => l.on && l.zM < 3)) tryChange('Switch off the front row of lights', (r) => r.lights.forEach((l) => l.zM < 3 && (l.on = false)))
-  tryChange('Use a 25% larger screen', (r) => {
-    r.screen.widthM *= 1.25
-    r.screen.heightM *= 1.25
-  })
+  if (room.talker.hasMic && !room.talker.micOn) tryChange(`Turn the mic on (+${room.talker.micGainDb} dB)`, { kind: 'mic' })
+  for (const n of room.noise) if (n.on) tryChange(`Turn off or move the ${n.label} (${n.levelDbAt1m} dB at 1 m)`, { kind: 'noiseOff', id: n.id })
+  if (room.windows.some((w) => w.hasBlinds && !w.blindsDown)) tryChange('Close the window blinds', { kind: 'blinds' })
+  if (room.lights.some((l) => l.on && l.zM < 3)) tryChange('Switch off the front row of lights', { kind: 'frontLights' })
+  tryChange('Use a 25% larger screen', { kind: 'screenScale', k: 1.25 })
   suggestions.sort((a, b) => (b.worstAfter ?? 0) - (a.worstAfter ?? 0))
   return { target, seatsBelow: below.length, seats, suggestions }
 }

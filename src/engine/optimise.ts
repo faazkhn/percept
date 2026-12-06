@@ -133,7 +133,8 @@ function candidateRepairs(s: Scored, opts: OptimiseOptions): Repair[] {
     if (i < 0) continue
     if (!s.best[i].some((a) => a < ACCESSIBLE_THRESHOLD)) continue
     for (const factor of ENLARGE_FACTORS) out.push({ kind: 'enlarge', elementId: id, factor })
-    for (const region of REGIONS) out.push({ kind: 'move', elementId: id, region })
+    // Labels belong next to the diagram they annotate, so they grow in place but never move away.
+    if (elements.get(id)!.kind !== 'label') for (const region of REGIONS) out.push({ kind: 'move', elementId: id, region })
   }
   return out
 }
@@ -195,6 +196,8 @@ const FACTOR_WHY: Record<Factor, string> = {
   angle: 'at too steep a viewing angle',
 }
 
+const seatsN = (n: number) => `${n} seat${n === 1 ? '' : 's'}`
+
 function rowsLabel(room: Room, seatIdx: number[]): string {
   const rows = [...new Set(seatIdx.map((i) => room.seats[i].row))].sort((a, b) => a - b)
   if (!rows.length) return ''
@@ -228,11 +231,11 @@ function explain(pr: PreparedRoom, steps: Scored[], nameOf: (id: string) => stri
     }
     if (r.kind === 'captions') {
       const deaf = gained.filter((si) => pr.speech[si].availability < ACCESSIBLE_THRESHOLD)
-      out.push(`${head}: speech is hard to follow at ${deaf.length || gained.length} seats (${rowsLabel(pr.room, deaf.length ? deaf : gained)})`)
+      out.push(`${head}: speech is hard to follow at ${seatsN(deaf.length || gained.length)} (${rowsLabel(pr.room, deaf.length ? deaf : gained)})`)
       continue
     }
     if (r.kind === 'split' || r.kind === 'theme') {
-      out.push(`${head}: raises ${gained.length} seats (${rowsLabel(pr.room, gained)})`)
+      out.push(`${head}: raises ${seatsN(gained.length)} (${rowsLabel(pr.room, gained)})`)
       continue
     }
     // Element repairs: why was the element lost before?
@@ -244,7 +247,7 @@ function explain(pr: PreparedRoom, steps: Scored[], nameOf: (id: string) => stri
       counts.set(f, (counts.get(f) ?? 0) + 1)
     }
     const top = [...counts.entries()].sort((a, b) => b[1] - a[1])[0]
-    out.push(top ? `${head}: it was ${FACTOR_WHY[top[0]]} for ${top[1]} seats (${rowsLabel(pr.room, gained)})` : head)
+    out.push(top ? `${head}: it was ${FACTOR_WHY[top[0]]} for ${seatsN(top[1])} (${rowsLabel(pr.room, gained)})` : head)
   }
   return out
 }
