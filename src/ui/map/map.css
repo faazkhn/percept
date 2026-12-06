@@ -1,0 +1,18 @@
+.seatmap svg { width: 100%; height: auto; display: block; max-height: 560px; }
+.sm-label { font-size: 11px; fill: var(--muted); }
+.sm-seat { cursor: pointer; outline: none; }
+.sm-seat rect:first-child { transition: fill 0.35s var(--ease); }
+.sm-seat:hover rect:first-child, .sm-seat:focus-visible rect:first-child { stroke: #fff; stroke-width: 1.5; }
+.sm-seat.is-sel rect:first-child { stroke: #fff; stroke-width: 3; }
+.sm-num { font-size: 11px; font-weight: 650; pointer-events: none; font-variant-numeric: tabular-nums; }
+.sm-occ { fill: #4a5059; stroke: #8a929d; stroke-width: 1.5; }
+.sm-person { fill: #8a6d50; }
+.sm-noise { fill: rgba(255, 138, 91, 0.25); stroke: rgba(255, 138, 91, 0.7); stroke-width: 1.5; }
+.sm-legend { display: flex; align-items: center; gap: 8px; margin-top: 10px; color: var(--muted); font-size: 11.5px; flex-wrap: wrap; }
+.sm-ramp { width: 120px; height: 8px; border-radius: 4px; }
+.sm-key { display: inline-flex; align-items: center; gap: 6px; margin-left: auto; }
+.sm-key i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; }
+.k-low { background: repeating-linear-gradient(45deg, #472d7b 0 2px, #c9c3da 2px 3.5px); }
+.k-mid { background: radial-gradient(circle, rgba(0, 0, 0, 0.5) 1.2px, transparent 1.4px) 0 0 / 4px 4px, #21918c; }
+.k-high { background: #addc30; }
+.sm-hover { margin-top: 6px; color: var(--fg-2); font-size: 12.5px; min-height: 18px; }

@@ -2,9 +2,13 @@ import { expose } from 'comlink'
 import {
   ENGINE_VERSION,
   evaluateLayout,
+  glareGrid,
   inspectSeat,
+  optimise,
   prepareRoom,
+  silhouettes,
   type Layout,
+  type OptimiseOptions,
   type Room,
   type SightCache,
 } from '@/engine'
@@ -25,9 +29,19 @@ const api = {
     const result = evaluateLayout(prepared(room), layout)
     return { ...result, ms: performance.now() - t0 }
   },
-  inspect(room: Room, layout: Layout, seatIdx: number) {
+  /** Everything the seat inspector and POV need for one seat, for several layouts. */
+  seat(room: Room, layouts: Layout[], seatIdx: number) {
     const pr = prepared(room)
-    return { frames: inspectSeat(pr, layout, seatIdx), speech: pr.speech[seatIdx], ambientLux: pr.ambientLux }
+    return {
+      layouts: layouts.map((l) => inspectSeat(pr, l, seatIdx)),
+      speech: pr.speech[seatIdx],
+      silhouettes: silhouettes(room, seatIdx),
+      glare: glareGrid(room, seatIdx),
+      ambientLux: pr.ambientLux,
+    }
+  },
+  optimise(room: Room, layout: Layout, options: Partial<OptimiseOptions> = {}) {
+    return optimise(room, layout, options, prepared(room))
   },
 }
 

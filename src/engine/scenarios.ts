@@ -23,7 +23,7 @@ function pillarHall(): Scenario {
   return {
     id: 'pillar-hall',
     name: 'The pillar hall',
-    blurb: 'Flat 10×12 room with a structural pillar in row 4, left of centre. Physics slide with the key equation low on the slide.',
+    blurb: 'Flat room, 12 rows × 10 seats, with a structural pillar in row 4, left of centre. Physics slide with the key equation low on the slide.',
     room,
     slide: physicsSlide,
   }
@@ -66,7 +66,7 @@ function fullHouse(): Scenario {
   return {
     id: 'full-house',
     name: 'Flat room, full house',
-    blurb: '14 rows on a flat floor: every head blocks the bottom third of the screen. Economics chart with the conclusion at the bottom.',
+    blurb: '14 rows × 8 seats on a flat floor: every head blocks the bottom third of the screen. Economics chart with the conclusion at the bottom.',
     room,
     slide: economicsSlide,
   }

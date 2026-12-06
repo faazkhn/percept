@@ -1,0 +1,24 @@
+.slide {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  container-type: size;
+  overflow: hidden;
+  border-radius: 6px;
+  font-family: 'Inter Variable', Inter, system-ui, sans-serif;
+  line-height: 1.22;
+}
+.slide .el { position: absolute; transition: left 0.6s cubic-bezier(.2,.8,.2,1), top 0.6s cubic-bezier(.2,.8,.2,1), width 0.6s, height 0.6s, font-size 0.6s, filter 0.3s; }
+.slide .el-title { font-weight: 700; letter-spacing: -0.01em; }
+.slide .el-label { font-weight: 600; }
+.slide .el-conclusion { font-weight: 700; color: var(--accent); }
+.slide .el-equation { color: var(--accent); display: flex; align-items: center; justify-content: center; }
+.slide .el-equation .katex { font-size: 1em; }
+.slide .el-image { background: var(--muted); border-radius: 1.2cqh; display: grid; place-items: center; overflow: hidden; }
+.slide .el-image .diagram { display: grid; width: 90%; height: 90%; }
+.slide .el-image .diagram svg { width: 100%; height: 100%; }
+.slide .el-image .img-ph { font-size: 3cqh; opacity: 0.6; text-align: center; padding: 1cqh; }
+.slide .el-caption { background: rgba(0, 0, 0, 0.82); color: #fff; padding: 0 1.5cqh; display: flex; align-items: center; border-radius: 0.8cqh; }
+.slide .el .wash { position: absolute; inset: -0.5cqh; background: #fff; pointer-events: none; }
+.slide .el.is-hl { outline: 0.5cqh solid #5eead4; outline-offset: 0.6cqh; border-radius: 0.6cqh; }
+.slide .overlay { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
