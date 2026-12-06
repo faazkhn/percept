@@ -19,6 +19,11 @@ const SpeechRecognition: RecognitionCtor | undefined =
   (window as unknown as { SpeechRecognition?: RecognitionCtor; webkitSpeechRecognition?: RecognitionCtor }).SpeechRecognition ??
   (window as unknown as { webkitSpeechRecognition?: RecognitionCtor }).webkitSpeechRecognition
 
+const shortUrl = (u: string) => {
+  const s = u.replace(/^https?:\/\//, '')
+  return s.length > 56 ? `${s.slice(0, 52)}…` : s
+}
+
 /** Split narration into one chunk per frame, on sentence boundaries. */
 function chunks(text: string, n: number): string[] {
   const sentences = text.match(/[^.!?]+[.!?]*/g)?.map((s) => s.trim()) ?? [text]
@@ -26,15 +31,30 @@ function chunks(text: string, n: number): string[] {
   return Array.from({ length: n }, (_, i) => sentences.slice(i * per, (i + 1) * per).join(' '))
 }
 
-export function Presenter({ layout, slideId, companionUrl, onExit }: { layout: Layout; slideId: string; companionUrl: string; onExit: () => void }) {
+export interface PresenterSlide {
+  layout: Layout
+  slideId: string
+}
+
+export function Presenter({ slides, companionUrl, onExit }: { slides: PresenterSlide[]; companionUrl: string; onExit: () => void }) {
   const [frame, setFrame] = useState(0)
   const [mode, setMode] = useState<'transcript' | 'live' | 'off'>('transcript')
   const [live, setLive] = useState('')
   const [liveError, setLiveError] = useState<string | null>(null)
   const root = useRef<HTMLDivElement>(null)
-  const narration = layout.frames.flat().find((e) => e.kind === 'speech')?.content ?? ''
-  const script = useMemo(() => chunks(narration, layout.frames.length), [narration, layout.frames.length])
-  const n = layout.frames.length
+  // Every frame of every slide, in order, with its share of that slide's narration.
+  const flat = useMemo(
+    () =>
+      slides.flatMap(({ layout, slideId }) => {
+        const narration = layout.frames.flat().find((e) => e.kind === 'speech')?.content ?? ''
+        const script = chunks(narration, layout.frames.length)
+        return layout.frames.map((f, i) => ({ frame: f, theme: layout.theme, slideId, narration, script: script[i] }))
+      }),
+    [slides],
+  )
+  const n = flat.length
+  const cur = flat[frame]
+  const narration = cur.narration
 
   useEffect(() => {
     root.current?.requestFullscreen?.().catch(() => undefined)
@@ -74,8 +94,8 @@ export function Presenter({ layout, slideId, companionUrl, onExit }: { layout: L
     }
   }, [mode])
 
-  const captionText = mode === 'live' && !liveError ? live || 'Listening…' : script[frame]
-  const base = layout.frames[frame]
+  const captionText = mode === 'live' && !liveError ? live || 'Listening…' : cur.script
+  const base = cur.frame
   const hasPlannedCaption = base.some((e) => e.kind === 'caption')
   const shown: SlideElement[] =
     mode === 'off'
@@ -89,10 +109,10 @@ export function Presenter({ layout, slideId, companionUrl, onExit }: { layout: L
   return (
     <div className="presenter" ref={root} onClick={() => setFrame((f) => Math.min(n - 1, f + 1))}>
       <div className="pres-slide">
-        <SlideView frame={shown} theme={layout.theme} slideId={slideId} label={`Frame ${frame + 1} of ${n}`} />
+        <SlideView frame={shown} theme={cur.theme} slideId={cur.slideId} label={`Frame ${frame + 1} of ${n}`} />
         {frame === 0 && (
           <a className="companion" href={companionUrl} target="_blank" rel="noreferrer" onClick={(e) => e.stopPropagation()}>
-            Follow along on your device: <b>{companionUrl.replace(/^https?:\/\//, '')}</b>
+            Follow along on your device: <b>{shortUrl(companionUrl)}</b>
           </a>
         )}
       </div>

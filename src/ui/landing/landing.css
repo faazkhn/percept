@@ -1,0 +1,28 @@
+.landing { max-width: 1240px; margin: 0 auto; padding: 22px 28px 48px; }
+.land-nav { display: flex; justify-content: space-between; align-items: center; }
+.brand { font-weight: 700; font-size: 17px; letter-spacing: -0.02em; }
+.land-nav a { color: var(--fg-2); text-decoration: none; font-size: 13px; }
+.land-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 48px; align-items: center; padding: 64px 0 56px; }
+.land-copy h1 { font-size: clamp(40px, 5vw, 64px); line-height: 1.02; letter-spacing: -0.04em; font-weight: 750; }
+.lede { color: var(--fg-2); font-size: 18px; line-height: 1.55; max-width: 52ch; margin: 22px 0 30px; }
+.entry { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.entry-card { display: grid; gap: 6px; text-align: left; white-space: normal; padding: 18px; border-radius: 14px; background: var(--card); border-color: var(--line-2); }
+.entry-card b { font-size: 17px; }
+.entry-card span { color: var(--fg-2); font-size: 13.5px; line-height: 1.45; }
+.entry-card.primary-card { background: var(--accent); border-color: var(--accent); }
+.entry-card.primary-card b, .entry-card.primary-card span { color: var(--accent-ink); }
+.entry-card.primary-card:hover:not(:disabled) { background: #7ff0de; }
+.entry-card:hover:not(:disabled) { transform: translateY(-1px); }
+.hero-visual { position: relative; }
+.hero-tag { display: inline-block; font-size: 12px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line-2); color: var(--fg-2); margin-bottom: 10px; }
+.hero-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.hero-pov { margin: 0; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px; }
+.hero-pov .pov-stage { min-height: 0; padding: 12px; aspect-ratio: 16 / 11; }
+.hero-pov figcaption { display: flex; justify-content: space-between; align-items: baseline; margin-top: 8px; font-size: 13px; color: var(--fg-2); }
+.hero-pov figcaption b { font-size: 26px; color: var(--fg); font-variant-numeric: tabular-nums; transition: color 0.4s; }
+.skeleton { background: #15191f; border-radius: 8px; }
+.how { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; border-top: 1px solid var(--line); padding-top: 36px; }
+.how h2 { font-size: 15px; color: var(--accent); margin-bottom: 8px; }
+.how p { color: var(--fg-2); margin: 0; line-height: 1.6; }
+.land-foot { margin-top: 48px; color: var(--muted); font-size: 12.5px; }
+@media (max-width: 960px) { .land-hero { grid-template-columns: 1fr; padding-top: 32px; } .entry, .how { grid-template-columns: 1fr; } }

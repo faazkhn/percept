@@ -30,7 +30,7 @@
 | Flat room, full house | 49 / 41 / 88 / **81** | 78 / 71 / 99 / **95** | 4 / **0** | 4 / **0** | 6 |
 | Impossible corner | 3 / 2 / 4 / **4** | 68 / 66 / 89 / **82** | 3 / **0** | 2 / **0** | 33 |
 
-## Phase 3 — Core UI (7 Dec, 00:05 IST)
+## Phase 3 — Core UI (6 Dec, 23:43 IST)
 - 3D twin (R3F): room shell, the live slide on the screen (canvas texture), seated audience coloured by IDC, draggable pillars/people (TransformControls, floor-constrained), windows + sun arrow, pulsing noise sources, lecturer; camera presets (overview / lecturer / selected seat).
 - Break-the-room toolbar: scenario, add pillar, add standing person, time of day, AC level, reverb (RT60), lights, mic, blinds, reset (R).
 - Seat map: viridis ramp, hatching for < 50 and 50–85 bands, numbers in every cell, keyboard-selectable; sortable table view.
@@ -38,10 +38,20 @@
 - Seat inspector: per-element before/after table with the main loss.
 - Measured re-measure latency (Playwright, `tools/perf.mjs`): 14–33 ms for time slider, AC slider, add pillar, scenario load, on the deployed site.
 
-## Phase 4 — Optimiser UI + presenting (7 Dec, 00:20 IST)
+## Phase 4 — Optimiser UI + presenting (6 Dec, 23:47 IST)
 - Four-column comparison (original / share slides + captions / maximise average / Percept) with mini heatmaps, worst, mean, seats made worse and critical losses (red when > 0). Clicking a column shows that plan in the room.
 - "Compile for this room" (C): the slide on the 3D screen glides to the compiled layout; the heatmap recolours.
 - Repair list with one-line reasons generated from the engine (which seats gained and what limited them before).
 - Coverage report modal: seats below target, what each still loses and why, and physical fixes each re-simulated, with "Try it" to apply one in the simulation.
 - Presenter mode (P): full screen, frames with ← →, captions placed where the optimiser put them; transcript captions from the narration by default, live Web Speech API captions in Chrome (with a server-processing note), off. Companion link on frame 1 → `#/deck/<scenario>` (compiled deck for phones).
 - Labels can no longer be moved away from their diagram (they grow in place); benchmark re-run, all Phase 2 targets still hold.
+
+## Phase 5 — Test your presentation (6 Dec, 23:58 IST)
+- Landing page (`#/`): the two entry points, and a live hero: the same pillar-hall slide seen from the front row and from behind the pillar, flipping between original and compiled every few seconds. Every number comes from the engine.
+- PDF import (`src/ui/import/pdfImport.ts`, pdf.js, in the browser): text items → lines → blocks with box and cap height; raster images found by tracking the transform matrix through the operator list and cropped from a page render; role heuristics (title, equation, conclusion, label, body); 4:3 pages letterboxed into the 16:9 screen. Click any element to mark it critical; a notes box per slide becomes the spoken element.
+- Room picker: the 5 preset rooms or a custom room (rows, seats per row, screen width, flat/raked).
+- Compile the whole deck in the worker (6 slides ≈ 1.3 s), per-slide before/after, deck-level heatmaps, present the whole deck, open any slide in the 3D room.
+- Export (jsPDF): compiled deck PDF (one page per frame) and a one-page room report (before/after heatmaps, four-way comparison, repairs with reasons, coverage that can't be reached + re-simulated physical fixes, companion link, method note).
+- Companion link for imported decks: compiled layout (text only) deflated into the URL hash, so there's still no server.
+- Samples: `tools/make-samples.mjs` prints three decks with headless Chromium (16:9 physics lecture, 16:9 conference talk, 4:3 dense student deck), with real text runs and raster figures, served from `/samples`. The flow was tested end to end with Playwright (`tools/testflow.mjs`): import → compile → both downloads, no console errors.
+- Parsing fixes found while testing: plain-text equations from PDFs are no longer fed to KaTeX; the room report's text is made safe for jsPDF's built-in fonts (→ was garbled).

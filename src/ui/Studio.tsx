@@ -162,8 +162,7 @@ export function Studio() {
       </aside>
       {presenting && comparison && (
         <Presenter
-          layout={comparison.plans.percept.layout}
-          slideId={slide.id}
+          slides={[{ layout: comparison.plans.percept.layout, slideId: slide.id }]}
           companionUrl={deckUrl(scenarioId)}
           onExit={() => setPresenting(false)}
         />

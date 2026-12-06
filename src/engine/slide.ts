@@ -25,6 +25,7 @@ export interface SlideElement {
   fontFrac: number // cap height as a fraction of slide height
   importance: number // 1..5
   critical?: boolean // overrides importance ≥ 4
+  imageSrc?: string // imported raster for 'image' elements (UI only; ignored by the engine)
 }
 
 export type Theme = 'light' | 'dark' | 'highContrast'

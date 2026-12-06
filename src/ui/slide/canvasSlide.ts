@@ -7,7 +7,10 @@ import { CAP_TO_EM, SLIDE_THEME, latexToPlain } from './theme'
 const images = new Map<string, HTMLImageElement>()
 
 function svgImage(svg: string, ink: string, onLoad: () => void): HTMLImageElement | null {
-  const src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg.replaceAll('currentColor', ink))
+  return loadImage('data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg.replaceAll('currentColor', ink)), onLoad)
+}
+
+export function loadImage(src: string, onLoad: () => void): HTMLImageElement | null {
   let img = images.get(src)
   if (!img) {
     img = new Image()
@@ -57,8 +60,10 @@ export function drawSlide(
       ctx.beginPath()
       ctx.roundRect(x, y, w, h, 8)
       ctx.fill()
-      const img = svg ? svgImage(svg, t.ink, onAsset) : null
-      if (img) {
+      const img = e.imageSrc ? loadImage(e.imageSrc, onAsset) : svg ? svgImage(svg, t.ink, onAsset) : null
+      if (img && e.imageSrc) {
+        ctx.drawImage(img, x, y, w, h)
+      } else if (img) {
         const s = Math.min(w / img.naturalWidth, h / img.naturalHeight) * 0.9
         ctx.drawImage(img, x + (w - img.naturalWidth * s) / 2, y + (h - img.naturalHeight * s) / 2, img.naturalWidth * s, img.naturalHeight * s)
       }
@@ -78,4 +83,24 @@ export function drawSlide(
     const lh = px * 1.25
     lines.forEach((ln, i) => ctx.fillText(ln, x + (e.kind === 'caption' ? px / 2 : 0), y + (e.kind === 'caption' ? px * 0.35 : 0) + i * lh, w))
   }
+}
+
+/** Load every image a frame needs so a synchronous draw is complete (used by PDF export). */
+export async function preloadAssets(frame: SlideElement[], theme: Theme, slideId: string): Promise<void> {
+  const ink = SLIDE_THEME[theme].ink
+  const srcs: string[] = []
+  for (const e of frame) {
+    if (e.kind !== 'image') continue
+    if (e.imageSrc) srcs.push(e.imageSrc)
+    else {
+      const svg = diagramFor(slideId, e.id)
+      if (svg) srcs.push('data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg.replaceAll('currentColor', ink)))
+    }
+  }
+  await Promise.all(
+    srcs.map((src) => {
+      loadImage(src, () => undefined)
+      return images.get(src)!.decode().catch(() => undefined)
+    }),
+  )
 }

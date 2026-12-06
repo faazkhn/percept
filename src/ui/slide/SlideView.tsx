@@ -21,6 +21,7 @@ interface Props {
   className?: string
   style?: CSSProperties
   label?: string
+  onElementClick?: (e: SlideElement) => void
 }
 
 function Equation({ tex }: { tex: string }) {
@@ -28,7 +29,7 @@ function Equation({ tex }: { tex: string }) {
   return <span dangerouslySetInnerHTML={{ __html: html }} />
 }
 
-export function SlideView({ frame, theme, slideId, effects, highlight, children, className, style, label }: Props) {
+export function SlideView({ frame, theme, slideId, effects, highlight, children, className, style, label, onElementClick }: Props) {
   const t = SLIDE_THEME[theme]
   return (
     <div
@@ -53,11 +54,22 @@ export function SlideView({ frame, theme, slideId, effects, highlight, children,
           }
           const svg = e.kind === 'image' ? diagramFor(slideId, e.id) : undefined
           return (
-            <div key={e.id} className={`el el-${e.kind} ${highlight === e.id ? 'is-hl' : ''}`} style={s} data-id={e.id}>
-              {e.kind === 'equation' ? (
+            <div
+              key={e.id}
+              className={`el el-${e.kind} ${highlight === e.id ? 'is-hl' : ''} ${e.critical ? 'is-critical' : ''} ${onElementClick ? 'is-clickable' : ''}`}
+              style={s}
+              data-id={e.id}
+              onClick={onElementClick ? () => onElementClick(e) : undefined}
+              role={onElementClick ? 'button' : undefined}
+              tabIndex={onElementClick ? 0 : undefined}
+              aria-pressed={onElementClick ? !!e.critical : undefined}
+              aria-label={onElementClick ? `${e.kind}: ${e.content.slice(0, 60)}${e.critical ? ' (critical)' : ''}` : undefined}
+              onKeyDown={onElementClick ? (ev) => (ev.key === 'Enter' || ev.key === ' ') && (ev.preventDefault(), onElementClick(e)) : undefined}
+            >
+              {e.kind === 'equation' && e.content.includes('\\') ? (
                 <Equation tex={e.content} />
               ) : e.kind === 'image' ? (
-                svg ? <span className="diagram" dangerouslySetInnerHTML={{ __html: svg }} /> : <span className="img-ph">{e.content}</span>
+                e.imageSrc ? <img src={e.imageSrc} alt={e.content} className="raster" /> : svg ? <span className="diagram" dangerouslySetInnerHTML={{ __html: svg }} /> : <span className="img-ph">{e.content}</span>
               ) : (
                 e.content
               )}

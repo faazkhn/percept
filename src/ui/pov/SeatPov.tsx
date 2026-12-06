@@ -1,5 +1,5 @@
 import { useMemo } from 'react'
-import { ACCESSIBLE_THRESHOLD, STI_UNCERTAINTY, type SlideElement } from '@/engine'
+import { ACCESSIBLE_THRESHOLD, STI_UNCERTAINTY, type Room, type SlideElement, type Theme } from '@/engine'
 import { useStore, type SeatInfo } from '@/state/store'
 import { SlideView, type ElementEffect } from '../slide/SlideView'
 import './pov.css'
@@ -49,19 +49,25 @@ function StiBar({ sti, viaCaptions }: { sti: number; viaCaptions: boolean }) {
   )
 }
 
-export function SeatPov({ after, frameIndex }: { after: boolean; frameIndex: number }) {
-  const room = useStore((s) => s.room)
-  const slide = useStore((s) => s.slide)
-  const original = useStore((s) => s.original)
-  const comparison = useStore((s) => s.comparison)
-  const seatIdx = useStore((s) => s.selectedSeat)
-  const info = useStore((s) => s.seatInfo)
-  const useAfter = after && !!comparison && (info?.layouts.length ?? 0) > 1
-  const layout = useAfter ? comparison!.plans.percept.layout : original
-  const fi = Math.min(frameIndex, layout.frames.length - 1)
-  const frame: SlideElement[] = layout.frames[fi]
-  const avail = info?.layouts[useAfter ? 1 : 0]?.[fi]
 
+/** The slide as one seat sees it: blur, wash-out, silhouettes, glare and perspective. */
+export function PovStage({
+  room,
+  seatIdx,
+  frame,
+  theme,
+  slideId,
+  avail,
+  info,
+}: {
+  room: Room
+  seatIdx: number
+  frame: SlideElement[]
+  theme: Theme
+  slideId: string
+  avail: Avail[] | undefined
+  info: SeatInfo | null
+}) {
   const effects = useMemo(() => {
     const fx: Record<string, ElementEffect> = {}
     for (const a of avail ?? []) {
@@ -73,15 +79,6 @@ export function SeatPov({ after, frameIndex }: { after: boolean; frameIndex: num
     }
     return fx
   }, [avail])
-
-  if (seatIdx == null || !room.seats[seatIdx]) {
-    return (
-      <div className="pov pov-empty">
-        <SlideView frame={frame} theme={layout.theme} slideId={slide.id} label="Slide as designed" />
-        <p>Select a seat on the map or in the room to see the slide through its eyes.</p>
-      </div>
-    )
-  }
   const seat = room.seats[seatIdx]
   const sc = room.screen.center
   const dx = seat.eye.x - sc.x
@@ -90,18 +87,13 @@ export function SeatPov({ after, frameIndex }: { after: boolean; frameIndex: num
   const hDeg = (Math.atan2(dx, dz) * 180) / Math.PI
   const vDeg = (Math.atan2(sc.y - seat.eye.y, Math.hypot(dx, dz)) * 180) / Math.PI
   const scale = Math.max(0.62, Math.min(1, 6 / dist))
-  const speechA = avail ? info?.layouts[useAfter ? 1 : 0].flat().find((a) => a.element.kind === 'speech') : undefined
-  const captionA = info?.layouts[useAfter ? 1 : 0]?.flat().filter((a) => a.element.kind === 'caption').reduce((m, a) => Math.max(m, a.a), 0) ?? 0
-  const sti = info?.speech.sti ?? 0
-  const lost = avail?.filter((a) => a.element.kind !== 'caption' && a.element.kind !== 'speech' && a.a < ACCESSIBLE_THRESHOLD).length ?? 0
   return (
-    <div className="pov">
       <div className="pov-stage" style={{ perspective: '900px' }}>
         <div
           className="pov-tilt"
           style={{ transform: `scale(${scale}) rotateY(${(-hDeg * 0.55).toFixed(1)}deg) rotateX(${(vDeg * 0.35).toFixed(1)}deg)` }}
         >
-          <SlideView frame={frame} theme={layout.theme} slideId={slide.id} effects={effects} label={`Slide as seen from ${seat.id}`}>
+          <SlideView frame={frame} theme={theme} slideId={slideId} effects={effects} label={`Slide as seen from ${seat.id}`}>
             <svg className="overlay" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden>
               <defs>
                 <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
@@ -128,6 +120,43 @@ export function SeatPov({ after, frameIndex }: { after: boolean; frameIndex: num
           </SlideView>
         </div>
       </div>
+  )
+}
+
+export function SeatPov({ after, frameIndex }: { after: boolean; frameIndex: number }) {
+  const room = useStore((s) => s.room)
+  const slide = useStore((s) => s.slide)
+  const original = useStore((s) => s.original)
+  const comparison = useStore((s) => s.comparison)
+  const seatIdx = useStore((s) => s.selectedSeat)
+  const info = useStore((s) => s.seatInfo)
+  const useAfter = after && !!comparison && (info?.layouts.length ?? 0) > 1
+  const layout = useAfter ? comparison!.plans.percept.layout : original
+  const fi = Math.min(frameIndex, layout.frames.length - 1)
+  const frame: SlideElement[] = layout.frames[fi]
+  const avail = info?.layouts[useAfter ? 1 : 0]?.[fi]
+
+  if (seatIdx == null || !room.seats[seatIdx]) {
+    return (
+      <div className="pov pov-empty">
+        <SlideView frame={frame} theme={layout.theme} slideId={slide.id} label="Slide as designed" />
+        <p>Select a seat on the map or in the room to see the slide through its eyes.</p>
+      </div>
+    )
+  }
+  const seat = room.seats[seatIdx]
+  const sc = room.screen.center
+  const dx = seat.eye.x - sc.x
+  const dz = seat.eye.z - sc.z
+  const dist = Math.hypot(dx, dz, sc.y - seat.eye.y)
+  const hDeg = (Math.atan2(dx, dz) * 180) / Math.PI
+  const speechA = avail ? info?.layouts[useAfter ? 1 : 0].flat().find((a) => a.element.kind === 'speech') : undefined
+  const captionA = info?.layouts[useAfter ? 1 : 0]?.flat().filter((a) => a.element.kind === 'caption').reduce((m, a) => Math.max(m, a.a), 0) ?? 0
+  const sti = info?.speech.sti ?? 0
+  const lost = avail?.filter((a) => a.element.kind !== 'caption' && a.element.kind !== 'speech' && a.a < ACCESSIBLE_THRESHOLD).length ?? 0
+  return (
+    <div className="pov">
+      <PovStage room={room} seatIdx={seatIdx} frame={frame} theme={layout.theme} slideId={slide.id} avail={avail} info={info} />
       <StiBar sti={sti} viaCaptions={!!speechA && captionA > (info?.speech.availability ?? 0)} />
       <p className="pov-meta">
         {seat.id} · {dist.toFixed(1)} m from the screen · {Math.abs(hDeg).toFixed(0)}° off-axis · {lost} element{lost === 1 ? '' : 's'} below 70% in this view

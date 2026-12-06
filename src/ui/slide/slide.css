@@ -22,3 +22,7 @@
 .slide .el .wash { position: absolute; inset: -0.5cqh; background: #fff; pointer-events: none; }
 .slide .el.is-hl { outline: 0.5cqh solid #5eead4; outline-offset: 0.6cqh; border-radius: 0.6cqh; }
 .slide .overlay { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.slide .el-image .raster { width: 100%; height: 100%; object-fit: fill; display: block; }
+.slide .el.is-clickable { cursor: pointer; outline: 1px dashed rgba(127, 127, 127, 0.45); outline-offset: 0.3cqh; }
+.slide .el.is-clickable:hover { outline-color: #5eead4; }
+.slide .el.is-critical { outline: 0.45cqh solid #ff9d6e; outline-offset: 0.4cqh; }
