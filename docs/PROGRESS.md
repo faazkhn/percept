@@ -67,3 +67,8 @@
   2. `node tools/record.mjs <url> video/assets/clips` records the app shots (CDP screencast → ffmpeg); `node tools/stills.mjs` captures the hook POV stills.
   3. `python3 video/gen.py` builds `video/film/index.html` (HyperFrames): hook, idea, measure, break the room, compile, fairness numbers, coverage report, your deck, close; burned-in captions from the aligned words. `npx hyperframes render -q delivery`.
 - Every on-screen number comes from the engine (benchmark output or the app itself).
+
+## Final check (7 Dec, 03:14 IST)
+- Live site re-tested with Playwright: re-measure 6–21 ms per interaction, the CS-talk sample deck compiles in 0.8 s, both PDF downloads work, no console errors.
+- Judge's-eye risks left open, by choice: the pillar hall's worst seat only rises 38 → 48, because seats directly behind the pillar can't be fixed by slides (the coverage report says so); there's no real-room validation yet (stated in README and Devpost); the full-house trade-off where max-average gets a higher worst seat by harming 4 seats is shown openly.
+- Remaining for the author: watch and upload the video (`~/Downloads/percept-demo.mp4`), fill the [YOU] fields in `docs/DEVPOST_FINAL.md`, submit by 01:30 IST on 8 Dec.

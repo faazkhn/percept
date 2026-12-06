@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "createdAt": "2026-12-06T18:38:37.199Z",
+        "reason": "project spec: docs/PROMPTS.md Phase 3 requires 'dark UI, Inter, one accent colour'"
+      }
+    ]
+  }
+}
