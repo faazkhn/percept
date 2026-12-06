@@ -55,3 +55,15 @@
 - Companion link for imported decks: compiled layout (text only) deflated into the URL hash, so there's still no server.
 - Samples: `tools/make-samples.mjs` prints three decks with headless Chromium (16:9 physics lecture, 16:9 conference talk, 4:3 dense student deck), with real text runs and raster figures, served from `/samples`. The flow was tested end to end with Playwright (`tools/testflow.mjs`): import → compile → both downloads, no console errors.
 - Parsing fixes found while testing: plain-text equations from PDFs are no longer fed to KaTeX; the room report's text is made safe for jsPDF's built-in fonts (→ was garbled).
+
+## Phase 6 — Polish (7 Dec, 00:02 IST)
+- Impeccable polish pass: removed eyebrow labels, themed selection/scrollbars/caret, mobile check (hint hidden on small screens), report dialog no longer closes itself in React StrictMode, smaller noise spheres, favicon, Open Graph/Twitter meta, lazy-loaded pages (landing loads without three.js, pdf.js or jsPDF).
+- Not built: the back-seat camera/OCR check (stretch; cut list). No validation numbers are claimed anywhere.
+
+## Phase 7 — Story (7 Dec, 00:10 IST)
+- README (how it works, maths, benchmark table, honest limitations, prior work, run instructions, AI-tool disclosure) and `docs/DEVPOST_FINAL.md` filled with the benchmark numbers; fields marked [YOU] are for the author.
+- Demo video (~1:42), fully reproducible:
+  1. `video/vo/script.json` → `video/vo/render.py` (Qwen3-TTS 1.7B Base voice clone via mlx-audio, best of 3 takes by Whisper match) → `energize.py` (pitch spread + tempo) → `video/vo/assemble.py` (VO track + word timings).
+  2. `node tools/record.mjs <url> video/assets/clips` records the app shots (CDP screencast → ffmpeg); `node tools/stills.mjs` captures the hook POV stills.
+  3. `python3 video/gen.py` builds `video/film/index.html` (HyperFrames): hook, idea, measure, break the room, compile, fairness numbers, coverage report, your deck, close; burned-in captions from the aligned words. `npx hyperframes render -q delivery`.
+- Every on-screen number comes from the engine (benchmark output or the app itself).
