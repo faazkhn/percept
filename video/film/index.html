@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8" /><meta name="viewport" content="width=1920, height=1080" />
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+:root { --ground:#0b0d10; --ink:#e8eaed; --muted:#8a919b; --accent:#5eead4; --bad:#ff6b5b; --font-display: Inter; }
+* { margin:0; padding:0; box-sizing:border-box; }
+html, body { width:1920px; height:1080px; overflow:hidden; background:var(--ground); }
+#root { position:relative; width:1920px; height:1080px; background:var(--ground); font-family:Inter, sans-serif; color:var(--ink); }
+.full { position:absolute; left:0; top:0; width:1920px; height:1080px; object-fit:cover; }
+.scene { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:28px; }
+.pair { display:flex; gap:48px; }
+.pair figure { width:820px; background:#14181e; border:1px solid #232932; border-radius:20px; padding:18px; }
+.pair img { width:100%; display:block; border-radius:12px; }
+.pair figcaption { display:flex; justify-content:space-between; align-items:baseline; margin-top:16px; font-size:34px; color:#b4bac3; }
+.pair figcaption b { font-size:72px; font-weight:900; color:var(--ink); letter-spacing:-0.03em; }
+.tag { font-size:28px; color:var(--accent); font-weight:700; }
+.note { position:absolute; left:0; right:0; top:110px; text-align:center; font-size:30px; color:var(--muted); }
+.big { position:absolute; left:0; right:0; top:380px; text-align:center; font-size:96px; font-weight:900; letter-spacing:-0.04em; }
+.big.second { top:520px; color:var(--accent); }
+.titlecard { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:20px; }
+.titlecard h1, .endcard h1 { font-size:180px; font-weight:900; letter-spacing:-0.05em; }
+.titlecard p { font-size:48px; color:#b4bac3; }
+.chip { position:absolute; left:120px; padding:16px 26px; border-radius:14px; background:rgba(11,13,16,0.86); border:1px solid #2e3540; font-size:34px; font-weight:700; }
+.chip0 { top:150px; } .chip1 { top:240px; } .chip2 { top:330px; } .chip3 { top:420px; }
+.chipR { left:auto; right:120px; top:140px; color:var(--accent); }
+.fair { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:44px; background:var(--ground); }
+.fair h2 { font-size:44px; color:var(--muted); font-weight:700; }
+.cols { display:flex; gap:28px; }
+.col { width:380px; background:#14181e; border:1px solid #232932; border-radius:20px; padding:32px; }
+.col h3 { font-size:32px; min-height:84px; }
+.col.good h3 { color:var(--accent); }
+.col dt { font-size:30px; color:var(--muted); margin-top:18px; }
+.col dd { font-size:80px; font-weight:900; letter-spacing:-0.03em; }
+.col.bad dd.harm { color:var(--bad); } .col.good dd.harm { color:var(--accent); }
+.tot { text-align:center; }
+.tot span { font-size:44px; color:#b4bac3; }
+.tot .nums { display:flex; gap:180px; justify-content:center; margin-top:30px; }
+.tot b { display:block; font-size:260px; font-weight:900; letter-spacing:-0.05em; line-height:1; }
+.tot b.bad { color:var(--bad); } .tot b.good { color:var(--accent); }
+.tot em { font-style:normal; font-size:40px; color:#b4bac3; }
+.endcard { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:18px; background:var(--ground); }
+.endcard .l1 { font-size:56px; color:#b4bac3; font-weight:700; }
+.endcard .l2 { font-size:72px; font-weight:900; letter-spacing:-0.03em; margin-bottom:40px; }
+.endcard .url { font-size:40px; color:var(--accent); }
+.cap { position:absolute; left:0; right:0; bottom:84px; text-align:center; overflow:visible; }
+.cap span { display:inline-block; padding:10px 22px; border-radius:12px; background:rgba(0,0,0,0.72); font-size:46px; font-weight:700; color:#fff; letter-spacing:-0.01em; }
+</style></head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="101.64" data-width="1920" data-height="1080">
+<div id="c1" class="clip scene" data-start="0.00" data-duration="8.95" data-track-index="2"  style="opacity:1"><div class="pair"><figure><img src="assets/pov-R1-C6-before.png"><figcaption><span>Front row</span><b>80%</b></figcaption></figure><figure><img src="assets/pov-R11-C3-before.png"><figcaption><span>Behind the pillar</span><b>49%</b></figcaption></figure></div></div>
+<div id="c2" class="clip note" data-start="1.00" data-duration="7.95" data-track-index="3"  style="opacity:0">Estimated share of the slide’s information reaching each seat · same room, same moment</div>
+<div id="c3" class="clip big" data-start="9.05" data-duration="4.25" data-track-index="2"  style="opacity:0">Websites adapt to your screen.</div>
+<div id="c4" class="clip big second" data-start="11.05" data-duration="2.25" data-track-index="3"  style="opacity:0">Rooms don’t adapt to your seat.</div>
+<div id="c5" class="clip titlecard" data-start="13.30" data-duration="3.00" data-track-index="2"  style="opacity:0"><h1>Percept</h1><p>Every seat deserves the full story.</p></div>
+<div id="c6" class="clip scene" data-start="16.30" data-duration="3.53" data-track-index="2"  style="opacity:0"><div class="pair"><figure><img src="assets/pov-R1-C6-after.png"><figcaption><span>Front row</span><b>88%</b></figcaption></figure><figure><img src="assets/pov-R11-C3-after.png"><figcaption><span>Behind the pillar</span><b>65%</b></figcaption></figure></div><p class="tag">Compiled for this room</p></div>
+<video id="c7" class="clip full" data-start="19.73" data-duration="10.07" data-track-index="1" src="assets/measure.mp4" muted playsinline data-media-start="0" style=""></video>
+<video id="c8" class="clip full" data-start="29.80" data-duration="8.48" data-track-index="1" src="assets/pov.mp4" muted playsinline data-media-start="0.5" style=""></video>
+<div id="c9" class="clip chip chip0" data-start="30.49" data-duration="7.59" data-track-index="4"  style="opacity:0">Visual angle at the eye</div>
+<div id="c10" class="clip chip chip1" data-start="32.27" data-duration="5.81" data-track-index="4"  style="opacity:0">Sightlines past pillars & heads</div>
+<div id="c11" class="clip chip chip2" data-start="34.01" data-duration="4.07" data-track-index="4"  style="opacity:0">Contrast & sun glare</div>
+<div id="c12" class="clip chip chip3" data-start="35.75" data-duration="2.33" data-track-index="4"  style="opacity:0">Speech intelligibility (STI)</div>
+<video id="c13" class="clip full" data-start="38.08" data-duration="10.25" data-track-index="1" src="assets/break.mp4" muted playsinline data-media-start="0.8" style=""></video>
+<div id="c14" class="clip chip chipR" data-start="44.20" data-duration="3.93" data-track-index="4"  style="opacity:0">Every seat re-measured in ~20 ms</div>
+<video id="c15" class="clip full" data-start="48.13" data-duration="9.55" data-track-index="1" src="assets/compile.mp4" muted playsinline data-media-start="1.0" style=""></video>
+<div id="c16" class="clip chip chipR" data-start="52.33" data-duration="5.15" data-track-index="4"  style="opacity:0">Moves · enlarges · splits · re-themes · captions — nothing deleted</div>
+<div id="c17" class="clip fair" data-start="57.68" data-duration="13.11" data-track-index="2"  style="opacity:0"><h2>The pillar hall</h2><div class="cols"><div class="col "><h3>Original</h3><dl><dt>Worst seat</dt><dd>38%</dd><dt>Seats made worse</dt><dd class="harm">—</dd></dl></div><div class="col bad"><h3>Share slides + captions</h3><dl><dt>Worst seat</dt><dd>30%</dd><dt>Seats made worse</dt><dd class="harm">80</dd></dl></div><div class="col bad"><h3>Maximise average</h3><dl><dt>Worst seat</dt><dd>33%</dd><dt>Seats made worse</dt><dd class="harm">9</dd></dl></div><div class="col good"><h3>Percept</h3><dl><dt>Worst seat</dt><dd>48%</dd><dt>Seats made worse</dt><dd class="harm">0</dd></dl></div></div></div>
+<div id="c18" class="clip fair" data-start="70.79" data-duration="5.93" data-track-index="2"  style="opacity:0"><div class="tot"><span>Seats made worse across five rooms</span><div class="nums"><div><b class="bad">16</b><em>maximise average</em></div><div><b class="good">0</b><em>Percept</em></div></div></div></div>
+<video id="c19" class="clip full" data-start="76.52" data-duration="8.83" data-track-index="1" src="assets/report.mp4" muted playsinline data-media-start="0.3" style=""></video>
+<video id="c20" class="clip full" data-start="85.15" data-duration="7.38" data-track-index="1" src="assets/deck.mp4" muted playsinline data-media-start="0.5" data-playback-rate="1.3" style=""></video>
+<div id="c21" class="clip chip chipR" data-start="89.85" data-duration="2.58" data-track-index="4"  style="opacity:0">Runs in your browser · nothing uploaded</div>
+<div id="c22" class="clip endcard" data-start="92.53" data-duration="9.11" data-track-index="2"  style="opacity:0"><p class="l1">We don’t ask people to find a better seat.</p><p class="l2">We make every seat better.</p><h1>Percept</h1><p class="url">faazkhn.github.io/percept</p></div>
+<div id="cap0" class="clip cap" data-start="0.55" data-duration="1.01" data-track-index="9"><span>Same lecture.</span></div>
+<div id="cap1" class="clip cap" data-start="1.63" data-duration="0.95" data-track-index="9"><span>Same slide.</span></div>
+<div id="cap2" class="clip cap" data-start="2.77" data-duration="0.87" data-track-index="9"><span>Same moment.</span></div>
+<div id="cap3" class="clip cap" data-start="4.04" data-duration="0.81" data-track-index="9"><span>From the front row,</span></div>
+<div id="cap4" class="clip cap" data-start="4.88" data-duration="1.29" data-track-index="9"><span>you get almost all of it.</span></div>
+<div id="cap5" class="clip cap" data-start="6.18" data-duration="1.15" data-track-index="9"><span>From behind the pillar,</span></div>
+<div id="cap6" class="clip cap" data-start="7.42" data-duration="0.85" data-track-index="9"><span>you get less than half.</span></div>
+<div id="cap7" class="clip cap" data-start="9.42" data-duration="1.37" data-track-index="9"><span>Websites adapt to your screen.</span></div>
+<div id="cap8" class="clip cap" data-start="10.98" data-duration="1.39" data-track-index="9"><span>Lecture halls don&#x27;t adapt to your</span></div>
+<div id="cap9" class="clip cap" data-start="12.34" data-duration="0.43" data-track-index="9"><span>seat.</span></div>
+<div id="cap10" class="clip cap" data-start="13.08" data-duration="1.17" data-track-index="9"><span>So I built Percept.</span></div>
+<div id="cap11" class="clip cap" data-start="14.32" data-duration="1.21" data-track-index="9"><span>You give it your slides and</span></div>
+<div id="cap12" class="clip cap" data-start="15.50" data-duration="1.43" data-track-index="9"><span>a room, and it rewrites the</span></div>
+<div id="cap13" class="clip cap" data-start="16.90" data-duration="1.51" data-track-index="9"><span>slides so every seat gets the</span></div>
+<div id="cap14" class="clip cap" data-start="18.38" data-duration="0.59" data-track-index="9"><span>full story.</span></div>
+<div id="cap15" class="clip cap" data-start="19.74" data-duration="1.33" data-track-index="9"><span>First, it measures.</span></div>
+<div id="cap16" class="clip cap" data-start="21.34" data-duration="1.11" data-track-index="9"><span>For every seat,</span></div>
+<div id="cap17" class="clip cap" data-start="22.42" data-duration="1.49" data-track-index="9"><span>and every part of the slide,</span></div>
+<div id="cap18" class="clip cap" data-start="23.88" data-duration="1.33" data-track-index="9"><span>the equation, the labels,</span></div>
+<div id="cap19" class="clip cap" data-start="25.26" data-duration="1.45" data-track-index="9"><span>the conclusion, even what you say</span></div>
+<div id="cap20" class="clip cap" data-start="26.68" data-duration="0.57" data-track-index="9"><span>out loud,</span></div>
+<div id="cap21" class="clip cap" data-start="27.44" data-duration="1.95" data-track-index="9"><span>it estimates how much actually reaches</span></div>
+<div id="cap22" class="clip cap" data-start="29.36" data-duration="0.69" data-track-index="9"><span>that seat.</span></div>
+<div id="cap23" class="clip cap" data-start="30.10" data-duration="1.39" data-track-index="9"><span>The angle the text makes at</span></div>
+<div id="cap24" class="clip cap" data-start="31.46" data-duration="0.47" data-track-index="9"><span>your eye.</span></div>
+<div id="cap25" class="clip cap" data-start="31.90" data-duration="1.31" data-track-index="9"><span>The pillar and the heads in</span></div>
+<div id="cap26" class="clip cap" data-start="33.18" data-duration="0.61" data-track-index="9"><span>front of you.</span></div>
+<div id="cap27" class="clip cap" data-start="33.96" data-duration="1.11" data-track-index="9"><span>Glare from the windows.</span></div>
+<div id="cap28" class="clip cap" data-start="35.14" data-duration="1.19" data-track-index="9"><span>And how well your voice survives</span></div>
+<div id="cap29" class="clip cap" data-start="36.30" data-duration="1.13" data-track-index="9"><span>the noise and the echo.</span></div>
+<div id="cap30" class="clip cap" data-start="38.19" data-duration="1.25" data-track-index="9"><span>And you can break the room</span></div>
+<div id="cap31" class="clip cap" data-start="39.41" data-duration="0.49" data-track-index="9"><span>yourself.</span></div>
+<div id="cap32" class="clip cap" data-start="40.25" data-duration="1.09" data-track-index="9"><span>Drop in a pillar.</span></div>
+<div id="cap33" class="clip cap" data-start="41.43" data-duration="0.81" data-track-index="9"><span>Move the sun.</span></div>
+<div id="cap34" class="clip cap" data-start="42.39" data-duration="1.58" data-track-index="9"><span>Switch on the air con.</span></div>
+<div id="cap35" class="clip cap" data-start="44.10" data-duration="1.91" data-track-index="9"><span>Every seat is re-measured in about</span></div>
+<div id="cap36" class="clip cap" data-start="45.98" data-duration="0.95" data-track-index="9"><span>twenty milliseconds.</span></div>
+<div id="cap37" class="clip cap" data-start="47.98" data-duration="1.29" data-track-index="9"><span>Then it compiles.</span></div>
+<div id="cap38" class="clip cap" data-start="49.24" data-duration="1.37" data-track-index="9"><span>It moves, enlarges,</span></div>
+<div id="cap39" class="clip cap" data-start="50.72" data-duration="0.41" data-track-index="9"><span>splits</span></div>
+<div id="cap40" class="clip cap" data-start="51.42" data-duration="1.01" data-track-index="9"><span>and re-themes the slide,</span></div>
+<div id="cap41" class="clip cap" data-start="52.40" data-duration="1.87" data-track-index="9"><span>and puts captions where people can</span></div>
+<div id="cap42" class="clip cap" data-start="54.24" data-duration="0.93" data-track-index="9"><span>actually see them.</span></div>
+<div id="cap43" class="clip cap" data-start="55.20" data-duration="1.51" data-track-index="9"><span>Nothing ever gets deleted.</span></div>
+<div id="cap44" class="clip cap" data-start="57.43" data-duration="1.49" data-track-index="9"><span>Here&#x27;s the part that matters.</span></div>
+<div id="cap45" class="clip cap" data-start="59.03" data-duration="2.57" data-track-index="9"><span>A normal optimiser maximises the average,</span></div>
+<div id="cap46" class="clip cap" data-start="61.57" data-duration="1.99" data-track-index="9"><span>and quietly makes nine seats worse.</span></div>
+<div id="cap47" class="clip cap" data-start="63.96" data-duration="1.83" data-track-index="9"><span>Percept lifts the worst seat first,</span></div>
+<div id="cap48" class="clip cap" data-start="65.78" data-duration="1.07" data-track-index="9"><span>and it is never allowed to</span></div>
+<div id="cap49" class="clip cap" data-start="66.82" data-duration="0.95" data-track-index="9"><span>make a seat worse,</span></div>
+<div id="cap50" class="clip cap" data-start="67.74" data-duration="1.67" data-track-index="9"><span>or take away an equation someone</span></div>
+<div id="cap51" class="clip cap" data-start="69.38" data-duration="0.99" data-track-index="9"><span>could already see.</span></div>
+<div id="cap52" class="clip cap" data-start="70.64" data-duration="1.29" data-track-index="9"><span>Across five rooms,</span></div>
+<div id="cap53" class="clip cap" data-start="72.08" data-duration="2.37" data-track-index="9"><span>the average optimiser hurt sixteen seats.</span></div>
+<div id="cap54" class="clip cap" data-start="74.76" data-duration="1.28" data-track-index="9"><span>Percept hurt zero.</span></div>
+<div id="cap55" class="clip cap" data-start="76.65" data-duration="1.33" data-track-index="9"><span>And when slides alone can&#x27;t fix</span></div>
+<div id="cap56" class="clip cap" data-start="77.95" data-duration="1.05" data-track-index="9"><span>a seat, it says so,</span></div>
+<div id="cap57" class="clip cap" data-start="78.97" data-duration="1.37" data-track-index="9"><span>and tells you what would.</span></div>
+<div id="cap58" class="clip cap" data-start="80.31" data-duration="1.29" data-track-index="9"><span>Close the blinds.</span></div>
+<div id="cap59" class="clip cap" data-start="81.67" data-duration="0.79" data-track-index="9"><span>Turn on the mic.</span></div>
+<div id="cap60" class="clip cap" data-start="82.59" data-duration="1.31" data-track-index="9"><span>Leave the seats behind that pillar</span></div>
+<div id="cap61" class="clip cap" data-start="83.87" data-duration="0.57" data-track-index="9"><span>empty.</span></div>
+<div id="cap62" class="clip cap" data-start="85.06" data-duration="1.37" data-track-index="9"><span>Drop in your own PDF,</span></div>
+<div id="cap63" class="clip cap" data-start="86.64" data-duration="0.59" data-track-index="9"><span>pick a room,</span></div>
+<div id="cap64" class="clip cap" data-start="87.20" data-duration="1.45" data-track-index="9"><span>and download a version compiled for</span></div>
+<div id="cap65" class="clip cap" data-start="88.62" data-duration="1.59" data-track-index="9"><span>it, plus a room report.</span></div>
+<div id="cap66" class="clip cap" data-start="90.18" data-duration="1.43" data-track-index="9"><span>It all runs in your browser.</span></div>
+<audio id="vo" class="clip" src="assets/vo.wav" data-start="0" data-duration="99.14" data-track-index="20" data-volume="1"></audio>
+<audio id="pad" class="clip" src="assets/pad.wav" data-start="0" data-duration="101.64" data-track-index="21" data-volume="0.35" data-fade-out="2"></audio>
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+tl.fromTo("#c1 figure",{y:16},{y:0,duration:0.9,stagger:0.3,ease:"expo.out"},0);
+tl.fromTo("#c1 figure:first-child",{scale:1},{scale:1.04,duration:2.2,ease:"sine.inOut"},4.10);
+tl.fromTo("#c1 figure:last-child",{scale:1},{scale:1.06,duration:2.6,ease:"sine.inOut"},6.20);
+tl.to("#c1",{opacity:0,duration:0.3},8.65);
+tl.fromTo("#c2",{opacity:0,y:0},{opacity:1,y:0,duration:0.4,ease:"expo.out"},1.00);
+tl.to("#c2",{opacity:0,duration:0.3,ease:"power2.in"},8.65);
+tl.fromTo("#c3",{opacity:0,y:20},{opacity:1,y:0,duration:0.4,ease:"expo.out"},9.05);
+tl.to("#c3",{opacity:0,duration:0.3,ease:"power2.in"},13.00);
+tl.fromTo("#c4",{opacity:0,y:20},{opacity:1,y:0,duration:0.4,ease:"expo.out"},11.05);
+tl.to("#c4",{opacity:0,duration:0.3,ease:"power2.in"},13.00);
+tl.fromTo("#c5",{opacity:0,y:0},{opacity:1,y:0,duration:0.6,ease:"expo.out"},13.30);
+tl.to("#c5",{opacity:0,duration:0.3,ease:"power2.in"},16.00);
+tl.fromTo("#c6",{opacity:0,y:0},{opacity:1,y:0,duration:0.4,ease:"expo.out"},16.30);
+tl.to("#c6",{opacity:0,duration:0.3,ease:"power2.in"},19.54);
+tl.fromTo("#c7",{opacity:0},{opacity:1,duration:0.35},19.73);
+tl.fromTo("#c7",{scale:1,transformOrigin:"30% 50%"},{scale:1.05,duration:10.07,ease:"sine.inOut"},19.73);
+tl.fromTo("#c8",{opacity:0},{opacity:1,duration:0.35},29.80);
+tl.fromTo("#c8",{scale:1,transformOrigin:"80% 42%"},{scale:1.6,duration:8.48,ease:"sine.inOut"},29.80);
+tl.fromTo("#c9",{opacity:0,y:12},{opacity:1,y:0,duration:0.35,ease:"expo.out"},30.49);
+tl.to("#c9",{opacity:0,duration:0.3,ease:"power2.in"},37.78);
+tl.fromTo("#c10",{opacity:0,y:12},{opacity:1,y:0,duration:0.35,ease:"expo.out"},32.27);
+tl.to("#c10",{opacity:0,duration:0.3,ease:"power2.in"},37.78);
+tl.fromTo("#c11",{opacity:0,y:12},{opacity:1,y:0,duration:0.35,ease:"expo.out"},34.01);
+tl.to("#c11",{opacity:0,duration:0.3,ease:"power2.in"},37.78);
+tl.fromTo("#c12",{opacity:0,y:12},{opacity:1,y:0,duration:0.35,ease:"expo.out"},35.75);
+tl.to("#c12",{opacity:0,duration:0.3,ease:"power2.in"},37.78);
+tl.fromTo("#c13",{opacity:0},{opacity:1,duration:0.35},38.08);
+tl.fromTo("#c13",{scale:1,transformOrigin:"25% 55%"},{scale:1.12,duration:10.25,ease:"sine.inOut"},38.08);
+tl.fromTo("#c14",{opacity:0,y:0},{opacity:1,y:0,duration:0.4,ease:"expo.out"},44.20);
+tl.to("#c14",{opacity:0,duration:0.3,ease:"power2.in"},47.83);
+tl.fromTo("#c15",{opacity:0},{opacity:1,duration:0.35},48.13);
+tl.fromTo("#c15",{scale:1,transformOrigin:"50% 40%"},{scale:1.08,duration:9.55,ease:"sine.inOut"},48.13);
+tl.fromTo("#c16",{opacity:0,y:0},{opacity:1,y:0,duration:0.4,ease:"expo.out"},52.33);
+tl.to("#c16",{opacity:0,duration:0.3,ease:"power2.in"},57.18);
+tl.fromTo("#c17",{opacity:0},{opacity:1,duration:0.4},57.68);
+tl.fromTo("#c17 .col",{opacity:0,y:40},{opacity:1,y:0,duration:0.6,stagger:0.25,ease:"expo.out"},57.98);
+tl.fromTo("#c17 .col:nth-child(3)",{boxShadow:"0 0 0 0 rgba(255,107,91,0)"},{boxShadow:"0 0 0 4px rgba(255,107,91,1)",duration:0.4},62.78);
+tl.fromTo("#c17 .col:nth-child(4)",{boxShadow:"0 0 0 0 rgba(94,234,212,0)"},{boxShadow:"0 0 0 4px rgba(94,234,212,1)",duration:0.4},64.01);
+tl.to("#c17",{opacity:0,duration:0.3},70.49);
+tl.fromTo("#c18",{opacity:0,y:0},{opacity:1,y:0,duration:0.5,ease:"expo.out"},70.79);
+tl.to("#c18",{opacity:0,duration:0.3,ease:"power2.in"},76.42);
+tl.fromTo("#c19",{opacity:0},{opacity:1,duration:0.35},76.52);
+tl.fromTo("#c19",{scale:1,transformOrigin:"50% 45%"},{scale:1.18,duration:8.83,ease:"sine.inOut"},76.52);
+tl.fromTo("#c20",{opacity:0},{opacity:1,duration:0.35},85.15);
+tl.fromTo("#c21",{opacity:0,y:0},{opacity:1,y:0,duration:0.4,ease:"expo.out"},89.85);
+tl.to("#c21",{opacity:0,duration:0.3,ease:"power2.in"},92.13);
+tl.fromTo("#c22",{opacity:0},{opacity:1,duration:0.4},92.53);
+tl.fromTo("#c22 .l2",{opacity:0,y:20},{opacity:1,y:0,duration:0.6,ease:"expo.out"},94.73);
+tl.fromTo("#c22 h1, #c22 .url",{opacity:0,y:20},{opacity:1,y:0,duration:0.7,stagger:0.2,ease:"expo.out"},97.24);
+tl.set({}, {}, 101.64);
+window.__timelines["main"] = tl;
+tl.seek(0);
+</script>
+</body></html>

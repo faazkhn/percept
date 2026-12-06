@@ -1,0 +1,62 @@
+{
+  "s1a": {
+    "match": 1.0,
+    "heard": " Same lecture, same slide, same moment."
+  },
+  "s1b": {
+    "match": 1.0,
+    "heard": " From the front row, you get almost all of it. From behind the pillar, you get less than half."
+  },
+  "s2a": {
+    "match": 1.0,
+    "heard": " Websites adapt to your screen. Lecture halls don't adapt to your seat."
+  },
+  "s2b": {
+    "match": 1.0,
+    "heard": " So, I built Percept. You give it your slides and a room and it rewrites the slides so every seat gets the full story."
+  },
+  "s3a": {
+    "match": 1.0,
+    "heard": " First, it measures. For every seat and every part of the slide, the equation, the labels, the conclusion, even what you say out loud."
+  },
+  "s3b": {
+    "match": 1.0,
+    "heard": " It estimates how much actually reaches that seat, the angle the text makes at your eye, the pillar and the heads in front of you, glare from the windows, and how well your voice survives the noise and the echo."
+  },
+  "s4a": {
+    "match": 0.918918918918919,
+    "heard": " And you can break the room yourself. Drop in a pillar, move the sun, switch on the aircon."
+  },
+  "s4b": {
+    "match": 1.0,
+    "heard": " Every seat is re-measured in about 20 milliseconds."
+  },
+  "s5a": {
+    "match": 1.0,
+    "heard": " Then it compiles, it moves, enlarges, splits, and re-themes the slide and puts captions where people can actually see them. Nothing ever gets deleted."
+  },
+  "s5b": {
+    "match": 0.8888888888888888,
+    "heard": " Here's the part that matters. A normal optimizer maximizes the average and quietly makes 9 seats worse."
+  },
+  "s5c": {
+    "match": 1.0,
+    "heard": " Percept lifts the worst seat first, and it is never allowed to make a seat worse or take away an equation someone could already see."
+  },
+  "s5d": {
+    "match": 0.9166666666666666,
+    "heard": " Across 5 rooms, the average optimizer hurt 16 seats, Percept hurt 0."
+  },
+  "s6a": {
+    "match": 1.0,
+    "heard": " and when slides alone can't fix a seat, it says so and tells you what would close the blinds, turn on the mic, leave the seats behind that pillar empty."
+  },
+  "s7a": {
+    "match": 1.0,
+    "heard": " Drop in your own PDF, pick a room and download a version compiled for it, plus a room report. It all runs in your browser."
+  },
+  "s8a": {
+    "match": 1.0,
+    "heard": " We don't ask people to find a better seat. We make every seat better. This is percept."
+  }
+}

@@ -23,3 +23,11 @@ dist-ssr
 *.sln
 *.sw?
 docs/CAPTAIN_PLAN.md
+# video build products (sources in video/*.py, video/vo/*.json, video/film/index.html)
+video/assets/
+video/vo/raw/
+video/vo/lines/
+video/film/assets/
+video/film/renders/
+video/film/.hyperframes/
+video/film/node_modules/

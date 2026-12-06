@@ -185,3 +185,6 @@ export const edits = {
     ac.on = levelDb > 40
   },
 }
+
+// Scripted demos (tools/record.mjs) drive the room through this handle; it changes nothing on its own.
+;(window as unknown as { __percept: unknown }).__percept = { useStore, edits }

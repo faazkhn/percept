@@ -1,0 +1,19 @@
+{
+  "lines": [
+    {"id": "s1a", "scene": "hook", "text": "Same lecture. Same slide. Same moment."},
+    {"id": "s1b", "scene": "hook", "text": "From the front row, you get almost all of it. From behind the pillar, you get less than half."},
+    {"id": "s2a", "scene": "idea", "text": "Websites adapt to your screen. Lecture halls don't adapt to your seat."},
+    {"id": "s2b", "scene": "idea", "text": "So I built Percept. You give it your slides and a room, and it rewrites the slides so every seat gets the full story."},
+    {"id": "s3a", "scene": "measure", "text": "First, it measures. For every seat, and every part of the slide, the equation, the labels, the conclusion, even what you say out loud,"},
+    {"id": "s3b", "scene": "measure", "text": "it estimates how much actually reaches that seat. The angle the text makes at your eye. The pillar and the heads in front of you. Glare from the windows. And how well your voice survives the noise and the echo."},
+    {"id": "s4a", "scene": "break", "text": "And you can break the room yourself. Drop in a pillar. Move the sun. Switch on the air con."},
+    {"id": "s4b", "scene": "break", "text": "Every seat is re-measured in about twenty milliseconds."},
+    {"id": "s5a", "scene": "compile", "text": "Then it compiles. It moves, enlarges, splits and re-themes the slide, and puts captions where people can actually see them. Nothing ever gets deleted."},
+    {"id": "s5b", "scene": "fair", "text": "Here's the part that matters. A normal optimiser maximises the average, and quietly makes nine seats worse."},
+    {"id": "s5c", "scene": "fair", "text": "Percept lifts the worst seat first, and it is never allowed to make a seat worse, or take away an equation someone could already see."},
+    {"id": "s5d", "scene": "fair", "text": "Across five rooms, the average optimiser hurt sixteen seats. Percept hurt zero."},
+    {"id": "s6a", "scene": "honest", "text": "And when slides alone can't fix a seat, it says so, and tells you what would. Close the blinds. Turn on the mic. Leave the seats behind that pillar empty."},
+    {"id": "s7a", "scene": "deck", "text": "Drop in your own PDF, pick a room, and download a version compiled for it, plus a room report. It all runs in your browser."},
+    {"id": "s8a", "scene": "close", "text": "We don't ask people to find a better seat. We make every seat better. This is Percept."}
+  ]
+}
